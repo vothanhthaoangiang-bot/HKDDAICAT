@@ -1,0 +1,6 @@
+{
+  "name": "Sổ doanh thu S1a-HKD",
+  "description": "Ứng dụng ghi nhận và quản lý sổ doanh thu bán hàng hóa, dịch vụ theo mẫu S1a-HKD (Thông tư 152/2025/TT-BTC) dành cho hộ kinh doanh cà phê – điểm tâm.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

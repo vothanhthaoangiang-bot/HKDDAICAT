@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b35"><meta name="description" content="Sổ doanh thu hộ kinh doanh cà phê - điểm tâm, mẫu S1a-HKD">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Sổ doanh thu S1a-HKD</title>
+<style>
+:root{--green:#123b35;--green2:#1d6255;--cream:#f6f4ed;--gold:#d5a84f;--ink:#1e2926;--muted:#65736e;--line:#dfe5df;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:16px max(16px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:400;font-size:12px;color:#d4e4dd}
+nav{display:flex;gap:7px;flex-wrap:wrap}button,.btn{border:0;border-radius:10px;padding:11px 14px;font:600 14px system-ui;cursor:pointer;background:var(--green2);color:white}
+nav button{background:#ffffff1c;color:white}nav button.active{background:var(--gold);color:#1e2926}
+button.secondary{background:#e8eee9;color:var(--green)}button.danger{background:#fff0ef;color:var(--red)}button.gold{background:var(--gold);color:#1e2926}
+main{max-width:1180px;margin:22px auto;padding:0 16px 50px}.page{display:none}.page.active{display:block}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #183d2a08}
+.metric{font-size:24px;font-weight:800;color:var(--green);margin-top:6px}.metric small{font-size:12px;color:var(--muted);font-weight:500}
+label{display:block;font-weight:650;font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #cbd5ce;border-radius:9px;padding:12px;font:inherit;background:white;color:var(--ink);min-height:44px}textarea{min-height:75px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:#edf2ee;color:#24443b}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow:auto}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2ee;font-size:12px}
+.warning{background:#fff6df;border:1px solid #f0d48b;padding:12px;border-radius:12px;color:#654b12;margin-bottom:14px}
+.good{background:#e9f5ed;border:1px solid #b9dec3;padding:12px;border-radius:12px;color:#205b36;margin-bottom:14px}
+.muted{color:var(--muted);font-size:12px}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.menu-item{background:#f4f7f4;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--ink);min-height:76px}
+.menu-item strong{display:block}.menu-item span{font-size:12px;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:25px 0}
+.hide{display:none!important}.right{text-align:right}.small{font-size:12px}
+@media(max-width:800px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.menu-grid{grid-template-columns:repeat(2,1fr)}main{margin-top:14px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:19px}nav{width:100%}nav button{flex:1;padding:10px 6px;font-size:12px}.card{padding:13px}.menu-grid{grid-template-columns:1fr 1fr}}
+@media print{header,nav,.no-print,.actions,button{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}.page{display:none!important}#book.page.active{display:block!important}.card{box-shadow:none;border:0;padding:0}.tablewrap{overflow:visible}table{font-size:11px}th,td{padding:6px;border:1px solid #777}.print-head{display:block!important}}
+.print-head{display:none}
+</style></head>
+<body>
+<header><div class="brand">☕ SỔ DOANH THU <small>Hộ kinh doanh cà phê – điểm tâm · Mẫu S1a-HKD</small></div>
+<nav><button class="active" data-page="dash">Tổng quan</button><button data-page="sale">Nhập doanh thu</button><button data-page="book">Sổ S1a</button><button data-page="report">Báo cáo</button><button data-page="setup">Thiết lập</button></nav></header>
+<main>
+<section id="dash" class="page active">
+<h1>Tổng quan doanh thu</h1><p class="sub">Theo dõi số liệu bán hàng theo ngày, tháng và năm.</p>
+<div id="thresholdAlert"></div>
+<div class="grid">
+<div class="card"><div class="muted">Doanh thu hôm nay</div><div class="metric" id="todayTotal">0 ₫</div></div>
+<div class="card"><div class="muted">Doanh thu tháng này</div><div class="metric" id="monthTotal">0 ₫</div></div>
+<div class="card"><div class="muted">Lũy kế năm</div><div class="metric" id="yearTotal">0 ₫</div></div>
+<div class="card"><div class="muted">Số giao dịch hợp lệ</div><div class="metric" id="countTotal">0</div></div>
+</div>
+<div class="two"><div class="card"><h2>Phương thức thanh toán hôm nay</h2><div id="paymentSummary"></div></div><div class="card"><h2>Thao tác nhanh</h2><div class="actions"><button onclick="showPage('sale')">＋ Nhập doanh thu</button><button class="secondary" onclick="showPage('book')">Mở sổ S1a</button><button class="secondary" onclick="showPage('report')">Xuất báo cáo</button></div><p class="muted">Số liệu lấy từ các giao dịch chưa bị hủy.</p></div></div>
+<div class="card"><h2>Giao dịch gần đây</h2><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Diễn giải</th><th>Thanh toán</th><th class="num">Số tiền</th><th>Trạng thái</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+</section>
+
+<section id="sale" class="page">
+<h1>Nhập doanh thu</h1><p class="sub">Chọn món nhanh hoặc ghi tổng hợp doanh thu cuối ca/cuối ngày.</p>
+<div class="two"><div class="card"><h2>Chọn món nhanh</h2><div id="menuButtons" class="menu-grid"></div><p class="muted">Chọn món sẽ điền giá mặc định vào biểu mẫu bên cạnh. Có thể sửa số tiền thực thu.</p></div>
+<div class="card"><h2>Ghi nhận giao dịch</h2>
+<label>Ngày ghi sổ</label><input type="date" id="saleDate">
+<label>Điểm kinh doanh</label><select id="saleLocation"></select>
+<label>Diễn giải</label><input id="saleDesc" placeholder="Ví dụ: Bán cà phê, bánh mì buổi sáng">
+<div class="row"><div><label>Số tiền (VNĐ)</label><input id="saleAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></div><div><label>Phương thức thanh toán</label><select id="salePayment"><option>Tiền mặt</option><option>Chuyển khoản/QR</option><option>Ví/App</option></select></div></div>
+<label>Mã chứng từ / mã đối chiếu hóa đơn điện tử</label><input id="saleRef" placeholder="Không bắt buộc">
+<label>Ghi chú</label><textarea id="saleNote" placeholder="Ghi chú ca bán, đối chiếu..."></textarea>
+<div class="actions"><button class="gold" onclick="saveSale()">Lưu doanh thu</button><button class="secondary" onclick="clearSale()">Làm mới</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>Ghi tổng hợp cuối ca</h3><p class="muted">Mỗi phương thức thanh toán ghi thành một dòng để dễ đối chiếu.</p>
+<div class="row"><div><label>Tiền mặt</label><input id="shiftCash" type="number" min="0" step="1000" placeholder="0"></div><div><label>Chuyển khoản/QR</label><input id="shiftBank" type="number" min="0" step="1000" placeholder="0"></div></div>
+<div class="row"><div><label>Ví/App</label><input id="shiftWallet" type="number" min="0" step="1000" placeholder="0"></div><div><label>Mã ca / ghi chú ca</label><input id="shiftName" placeholder="Ca sáng 21/12"></div></div>
+<div class="actions"><button onclick="saveShift()">Ghi tổng hợp ca</button></div>
+</div></div>
+<div class="card"><h2>Danh sách giao dịch</h2><div class="row"><div><label>Từ ngày</label><input type="date" id="saleFrom" onchange="renderSales()"></div><div><label>Đến ngày</label><input type="date" id="saleTo" onchange="renderSales()"></div><div><label>Thanh toán</label><select id="saleFilter" onchange="renderSales()"><option value="">Tất cả</option><option>Tiền mặt</option><option>Chuyển khoản/QR</option><option>Ví/App</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Diễn giải</th><th>Thanh toán</th><th class="num">Số tiền</th><th>Thao tác</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
+</section>
+
+<section id="book" class="page">
+<h1>Sổ doanh thu bán hàng hóa, dịch vụ</h1><p class="sub">Mẫu số S1a-HKD · Kèm theo Thông tư 152/2025/TT-BTC</p>
+<div class="card no-print"><div class="row"><div><label>Điểm kinh doanh</label><select id="bookLocation" onchange="renderBook()"></select></div><div><label>Kỳ xem sổ</label><select id="bookPeriod" onchange="renderBook()"><option value="year">Cả năm</option><option value="month">Tháng hiện tại</option><option value="quarter">Quý hiện tại</option></select></div><div><label>Phương thức thanh toán</label><select id="bookPayment" onchange="renderBook()"><option value="">Tất cả</option><option>Tiền mặt</option><option>Chuyển khoản/QR</option><option>Ví/App</option></select></div></div><div class="actions"><button onclick="window.print()">In / Lưu PDF</button><button class="secondary" onclick="exportXLSX()">Xuất Excel</button></div></div>
+<div class="card">
+<div class="print-head" style="text-align:center"><b id="printBusiness"></b><br>SỔ DOANH THU BÁN HÀNG HÓA, DỊCH VỤ<br><span id="printMeta"></span><br>Đơn vị tính: VNĐ</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" class="bookinfo"><div><b>HỘ, CÁ NHÂN KINH DOANH:</b> <span id="bookName"></span><br><b>Địa chỉ:</b> <span id="bookAddress"></span></div><div class="right"><b>Mẫu số S1a-HKD</b><br><b>Mã số thuế:</b> <span id="bookTax"></span></div></div>
+<h2 style="text-align:center">SỔ DOANH THU BÁN HÀNG HÓA, DỊCH VỤ</h2><div class="small">Địa điểm kinh doanh: <span id="bookLocName"></span><br>Kỳ kê khai: <span id="bookPeriodText"></span><br>Đơn vị tính: VNĐ</div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th style="width:18%">Ngày tháng (A)</th><th>Diễn giải (B)</th><th class="num" style="width:25%">Số tiền (1)</th></tr></thead><tbody id="bookRows"></tbody><tfoot><tr><th colspan="2">TỔNG CỘNG</th><th class="num" id="bookTotal">0</th></tr></tfoot></table></div>
+<div style="display:flex;justify-content:flex-end;margin-top:30px"><div style="text-align:center;min-width:260px">Ngày ...... tháng ...... năm ........<br><b>NGƯỜI ĐẠI DIỆN HỘ KINH DOANH</b><br><span class="muted">(Ký, ghi rõ họ tên, đóng dấu nếu có)</span><br><br><br><b id="signName"></b></div></div>
+<p class="muted">Ghi chú quản trị nội bộ: dữ liệu thanh toán được lưu để đối chiếu; cột tiền của mẫu S1a phản ánh doanh thu, không tách cột theo phương thức thanh toán. Lưu trữ hồ sơ tối thiểu theo quy định pháp luật áp dụng.</p>
+</div>
+</section>
+
+<section id="report" class="page">
+<h1>Báo cáo & sao lưu</h1><p class="sub">Tổng hợp theo ngày, tháng, quý, năm; tải dữ liệu để lưu trữ.</p>
+<div class="card"><div class="row"><div><label>Từ ngày</label><input type="date" id="reportFrom"></div><div><label>Đến ngày</label><input type="date" id="reportTo"></div><div><label>Điểm kinh doanh</label><select id="reportLocation"></select></div></div><div class="actions"><button onclick="renderReport()">Lọc báo cáo</button><button class="secondary" onclick="exportCSV()">Xuất CSV</button><button class="secondary" onclick="exportXLSX()">Xuất Excel</button></div><div id="reportSummary" style="margin-top:14px"></div><div class="tablewrap"><table><thead><tr><th>Ngày</th><th class="num">Tiền mặt</th><th class="num">Chuyển khoản/QR</th><th class="num">Ví/App</th><th class="num">Tổng</th></tr></thead><tbody id="reportRows"></tbody></table></div></div>
+<div class="two"><div class="card"><h2>Sao lưu dữ liệu</h2><p class="muted">Tải tệp JSON chứa hồ sơ, danh mục, giao dịch và nhật ký.</p><button onclick="backupJSON()">Tải bản sao lưu JSON</button></div><div class="card"><h2>Khôi phục dữ liệu</h2><p class="muted">Khôi phục sẽ thay thế dữ liệu hiện có trên trình duyệt này.</p><input type="file" id="restoreFile" accept="application/json"><div class="actions"><button class="danger" onclick="restoreJSON()">Khôi phục từ JSON</button></div></div></div>
+<div class="card"><h2>Thông tin lưu trữ</h2><p>Ứng dụng đang lưu dữ liệu trên thiết bị/trình duyệt này. Nên tải JSON định kỳ và cất giữ bản sao ở nơi an toàn. Không xóa dữ liệu trình duyệt khi chưa sao lưu.</p></div>
+</section>
+
+<section id="setup" class="page">
+<h1>Thiết lập hộ kinh doanh</h1><p class="sub">Thông tin được dùng để hiển thị trên sổ và báo cáo.</p>
+<div class="card"><h2>Hồ sơ hộ kinh doanh</h2>
+<div class="two"><div><label>Tên hộ kinh doanh</label><input id="pName" placeholder="Hộ kinh doanh Cà phê ..."></div><div><label>Mã số thuế</label><input id="pTax" placeholder="Mã số thuế"></div><div><label>Địa chỉ</label><input id="pAddress" placeholder="Địa chỉ đăng ký"></div><div><label>Người đại diện (chủ hộ)</label><input id="pOwner" placeholder="Họ và tên"></div><div><label>CCCD</label><input id="pId" placeholder="Số CCCD"></div><div><label>Số điện thoại</label><input id="pPhone" placeholder="Số điện thoại"></div><div><label>Kỳ kê khai</label><select id="pPeriod"><option>Tháng</option><option>Quý</option><option>Năm</option></select></div><div><label>Ngưỡng cảnh báo doanh thu năm (VNĐ)</label><input id="pThreshold" type="number" min="1" step="1000000" value="1000000000"></div></div>
+<div class="actions"><button onclick="saveProfile()">Lưu hồ sơ</button></div></div>
+<div class="card"><h2>Địa điểm kinh doanh</h2><div class="row"><div><label>Tên điểm bán</label><input id="locName" placeholder="Quầy chính"></div><div><label>Địa chỉ điểm bán</label><input id="locAddress" placeholder="Địa chỉ"></div><div class="fit"><button onclick="addLocation()">Thêm điểm bán</button></div></div><div id="locationsList"></div></div>
+<div class="card"><h2>Danh mục món nhanh</h2><div class="row"><div><label>Tên món</label><input id="itemName" placeholder="Cà phê sữa"></div><div><label>Giá mặc định (VNĐ)</label><input id="itemPrice" type="number" min="0" step="1000" placeholder="20000"></div><div class="fit"><button onclick="addItem()">Thêm món</button></div></div><div id="itemsList"></div></div>
+<div class="card"><h2>Phân quyền & bảo mật – định hướng triển khai</h2><p>Phiên bản chạy cục bộ hiện tại chưa có đăng nhập đa người dùng. Khi triển khai cloud cần có ít nhất hai vai trò: <b>Thu ngân</b> (tạo giao dịch, không sửa/xóa giao dịch đã chốt) và <b>Chủ hộ</b> (duyệt sửa/hủy, xem và xuất báo cáo, quản lý thiết lập). Mọi thao tác điều chỉnh phải lưu người thực hiện, thời điểm và lý do.</p></div>
+</section>
+<footer>Phiên bản mẫu chạy tại thiết bị · Không thay thế phần mềm hóa đơn điện tử hoặc tư vấn thuế chuyên nghiệp.</footer>
+</main>
+<script>
+const KEY='s1a_cafe_v1';
+const defaults={
+ profile:{name:'',tax:'',address:'',owner:'',id:'',phone:'',period:'Tháng',threshold:1000000000},
+ locations:[{id:'loc-main',name:'Điểm bán chính',address:''}],
+ items:[{id:'i1',name:'Cà phê đen',price:18000},{id:'i2',name:'Cà phê sữa',price:22000},{id:'i3',name:'Bạc xỉu',price:25000},{id:'i4',name:'Trà / nước giải khát',price:15000},{id:'i5',name:'Phở / bún',price:35000},{id:'i6',name:'Bánh mì',price:20000},{id:'i7',name:'Combo điểm tâm',price:45000}],
+ sales:[],audit:[]
+};
+let db=load();
+function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function id(){return 'TX'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function money(n){return (Number(n)||0).toLocaleString('vi-VN')+' ₫'}
+function num(n){return Number(n||0)}
+function dateNow(){return new Date().toISOString().slice(0,10)}
+function validAmount(v){return Number.isFinite(Number(v))&&Number(v)>0}
+function activeSales(){return db.sales.filter(x=>!x.voided)}
+function sum(list){return list.reduce((a,x)=>a+num(x.amount),0)}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='book')renderBook();if(p==='report')renderReport()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function fillLocations(){['saleLocation','bookLocation','reportLocation'].forEach(id0=>{let el=document.getElementById(id0),old=el.value;el.innerHTML=db.locations.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addAudit(action,tx,reason=''){db.audit.push({at:new Date().toISOString(),action,tx,reason})}
+function saveSale(){let amount=num(document.getElementById('saleAmount').value);if(!validAmount(amount)){alert('Số tiền phải lớn hơn 0 và không được là số âm.');return}
+let sale={id:id(),date:document.getElementById('saleDate').value||dateNow(),location:document.getElementById('saleLocation').value,desc:document.getElementById('saleDesc').value.trim()||'Doanh thu bán hàng hóa, dịch vụ',amount,payment:document.getElementById('salePayment').value,ref:document.getElementById('saleRef').value.trim(),note:document.getElementById('saleNote').value.trim(),createdAt:new Date().toISOString(),voided:false};
+db.sales.push(sale);addAudit('Tạo giao dịch',sale.id);clearSale();persist();alert('Đã ghi nhận doanh thu.')}
+function clearSale(){['saleDesc','saleAmount','saleRef','saleNote'].forEach(x=>document.getElementById(x).value='');document.getElementById('saleDate').value=dateNow()}
+function saveShift(){let d=document.getElementById('saleDate').value||dateNow(),loc=document.getElementById('saleLocation').value,name=document.getElementById('shiftName').value.trim()||'Tổng hợp cuối ca';let rows=[['Tiền mặt',num(shiftCash.value)],['Chuyển khoản/QR',num(shiftBank.value)],['Ví/App',num(shiftWallet.value)]];if(rows.some(x=>x[1]<0)){alert('Không chấp nhận số tiền âm.');return}if(!rows.some(x=>x[1]>0)){alert('Nhập ít nhất một khoản doanh thu lớn hơn 0.');return}
+rows.filter(x=>x[1]>0).forEach(([p,a])=>{let s={id:id(),date:d,location:loc,desc:name+' – '+p,amount:a,payment:p,ref:'',note:'Ghi tổng hợp cuối ca',createdAt:new Date().toISOString(),voided:false};db.sales.push(s);addAudit('Ghi tổng hợp ca',s.id)});['shiftCash','shiftBank','shiftWallet','shiftName'].forEach(x=>document.getElementById(x).value='');persist();alert('Đã ghi tổng hợp ca thành các dòng riêng.')}
+function chooseItem(item){saleDesc.value=item.name;saleAmount.value=item.price;saleAmount.focus()}
+function renderMenu(){menuButtons.innerHTML=db.items.map(i=>`<button class="menu-item" onclick="chooseItem(${JSON.stringify(i).replace(/"/g,'&quot;')})"><strong>${esc(i.name)}</strong><span>${money(i.price)}</span></button>`).join('')}
+function renderSales(){let from=saleFrom.value,to=saleTo.value,p=saleFilter.value;let rows=activeSales().filter(x=>(!from||x.date>=from)&&(!to||x.date<=to)&&(!p||x.payment===p)).sort((a,b)=>b.date.localeCompare(a.date));salesRows.innerHTML=rows.map(x=>`<tr><td>${x.date}</td><td>${esc(x.desc)}<div class="muted">${esc(x.ref||'')}</div></td><td>${esc(x.payment)}</td><td class="num">${money(x.amount)}</td><td><button class="secondary" onclick="editSale('${x.id}')">Sửa</button> <button class="danger" onclick="voidSale('${x.id}')">Hủy</button></td></tr>`).join('')||'<tr><td colspan="5">Chưa có giao dịch phù hợp.</td></tr>'}
+function editSale(id0){let x=db.sales.find(s=>s.id===id0);if(!x)return;let reason=prompt('Lý do điều chỉnh (bắt buộc):');if(!reason||!reason.trim())return;let a=prompt('Nhập số tiền mới (VNĐ):',x.amount);if(a===null)return;if(!validAmount(a)){alert('Số tiền không hợp lệ.');return}let old={...x};x.amount=num(a);let d=prompt('Diễn giải mới:',x.desc);if(d!==null)x.desc=d;addAudit('Sửa giao dịch '+id0,JSON.stringify({old,new:x}),reason);persist()}
+function voidSale(id0){let x=db.sales.find(s=>s.id===id0);if(!x)return;let reason=prompt('Nhập lý do hủy giao dịch (bắt buộc):');if(!reason||!reason.trim())return;x.voided=true;x.voidReason=reason;addAudit('Hủy giao dịch '+id0,'',reason);persist()}
+function saveProfile(){db.profile={name:pName.value.trim(),tax:pTax.value.trim(),address:pAddress.value.trim(),owner:pOwner.value.trim(),id:pId.value.trim(),phone:pPhone.value.trim(),period:pPeriod.value,threshold:num(pThreshold.value)||1000000000};persist();alert('Đã lưu hồ sơ.')}
+function addLocation(){let n=locName.value.trim();if(!n){alert('Nhập tên điểm bán.');return}db.locations.push({id:id(),name:n,address:locAddress.value.trim()});locName.value='';locAddress.value='';persist()}
+function addItem(){let n=itemName.value.trim(),p=num(itemPrice.value);if(!n||p<=0){alert('Nhập tên món và giá lớn hơn 0.');return}db.items.push({id:id(),name:n,price:p});itemName.value='';itemPrice.value='';persist()}
+function renderSetup(){let p=db.profile;({name:pName.value=p.name,tax:pTax.value=p.tax,address:pAddress.value=p.address,owner:pOwner.value=p.owner,id:pId.value=p.id,phone:pPhone.value=p.phone,period:pPeriod.value=p.period,threshold:pThreshold.value=p.threshold});locationsList.innerHTML=db.locations.map(l=>`<p>• <b>${esc(l.name)}</b> – ${esc(l.address)} <button class="danger" onclick="removeLocation('${l.id}')">Xóa</button></p>`).join('');itemsList.innerHTML=db.items.map(i=>`<p>• ${esc(i.name)} – ${money(i.price)} <button class="danger" onclick="removeItem('${i.id}')">Xóa</button></p>`).join('')}
+function removeLocation(id0){if(db.locations.length<=1){alert('Cần giữ ít nhất một điểm bán.');return}if(!confirm('Xóa điểm bán khỏi danh mục? Giao dịch cũ vẫn giữ nguyên mã điểm bán.'))return;db.locations=db.locations.filter(x=>x.id!==id0);persist()}
+function removeItem(id0){db.items=db.items.filter(x=>x.id!==id0);persist()}
+function totals(){let a=activeSales(),today=dateNow(),ym=today.slice(0,7),yy=today.slice(0,4);return {today:sum(a.filter(x=>x.date===today)),month:sum(a.filter(x=>x.date.startsWith(ym))),year:sum(a.filter(x=>x.date.startsWith(yy))),count:a.length}}
+function renderDash(){let t=totals();todayTotal.textContent=money(t.today);monthTotal.textContent=money(t.month);yearTotal.textContent=money(t.year);countTotal.textContent=t.count;let by=['Tiền mặt','Chuyển khoản/QR','Ví/App'].map(p=>[p,sum(activeSales().filter(x=>x.date===dateNow()&&x.payment===p))]);paymentSummary.innerHTML=by.map(x=>`<p>${x[0]} <b style="float:right">${money(x[1])}</b></p>`).join('');let recent=activeSales().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,8);recentRows.innerHTML=recent.map(x=>`<tr><td>${x.date}</td><td>${esc(x.desc)}</td><td>${esc(x.payment)}</td><td class="num">${money(x.amount)}</td><td><span class="pill">Đã ghi</span></td></tr>`).join('')||'<tr><td colspan="5">Chưa có dữ liệu.</td></tr>';let th=num(db.profile.threshold)||1e9,ratio=t.year/th;thresholdAlert.innerHTML=ratio>=1?`<div class="warning"><b>Đã vượt ngưỡng cảnh báo doanh thu năm.</b> Lũy kế ${money(t.year)} / ${money(th)}. Hãy rà soát nghĩa vụ thuế, hóa đơn và mẫu sổ cần áp dụng.</div>`:ratio>=.8?`<div class="warning"><b>Doanh thu đang tiệm cận ngưỡng.</b> Đạt ${(ratio*100).toFixed(1)}% ngưỡng ${money(th)}. Nên rà soát trước khi vượt ngưỡng.</div>`:`<div class="good">Doanh thu năm hiện đạt ${(ratio*100).toFixed(1)}% ngưỡng cảnh báo ${money(th)}.</div>`}
+function periodDates(){let now=new Date(),y=now.getFullYear(),m=now.getMonth();return {year:[`${y}-01-01`,`${y}-12-31`],month:[`${y}-${String(m+1).padStart(2,'0')}-01`,dateNow()],quarter:[`${y}-${String(Math.floor(m/3)*3+1).padStart(2,'0')}-01`,dateNow()]}}
+function renderBook(){fillLocations();let loc=bookLocation.value||db.locations[0]?.id,kind=bookPeriod.value,range=periodDates()[kind],pay=bookPayment.value;let list=activeSales().filter(x=>x.location===loc&&x.date>=range[0]&&x.date<=range[1]&&(!pay||x.payment===pay)).sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt.localeCompare(b.createdAt));let location=db.locations.find(x=>x.id===loc);bookName.textContent=db.profile.name||'................................';bookAddress.textContent=db.profile.address||'................................';bookTax.textContent=db.profile.tax||'........................';bookLocName.textContent=location?.name||'';bookPeriodText.textContent=kind==='year'?range[0].slice(0,4):kind==='month'?range[0].slice(0,7):'Quý '+(Math.floor(new Date().getMonth()/3)+1)+'/'+new Date().getFullYear();printBusiness.textContent=db.profile.name;printMeta.textContent='Kỳ kê khai: '+bookPeriodText.textContent;printBusiness.textContent=db.profile.name;signName.textContent=db.profile.owner;bookRows.innerHTML=list.map(x=>`<tr><td>${x.date.split('-').reverse().join('/')}</td><td>${esc(x.desc)}</td><td class="num">${num(x.amount).toLocaleString('vi-VN')}</td></tr>`).join('')||'<tr><td>&nbsp;</td><td></td><td></td></tr>';bookTotal.textContent=sum(list).toLocaleString('vi-VN')}
+function renderReport(){fillLocations();let from=reportFrom.value||dateNow().slice(0,4)+'-01-01',to=reportTo.value||dateNow(),loc=reportLocation.value;let list=activeSales().filter(x=>x.date>=from&&x.date<=to&&(!loc||x.location===loc));let map={};list.forEach(x=>{map[x.date]??={'Tiền mặt':0,'Chuyển khoản/QR':0,'Ví/App':0};map[x.date][x.payment]+=num(x.amount)});let days=Object.keys(map).sort();reportRows.innerHTML=days.map(d=>{let o=map[d],t=sum(Object.entries(o).map(([payment,amount])=>({amount})));return `<tr><td>${d}</td><td class="num">${money(o['Tiền mặt'])}</td><td class="num">${money(o['Chuyển khoản/QR'])}</td><td class="num">${money(o['Ví/App'])}</td><td class="num"><b>${money(t)}</b></td></tr>`}).join('')||'<tr><td colspan="5">Không có dữ liệu.</td></tr>';reportSummary.innerHTML=`<b>Tổng doanh thu: ${money(sum(list))}</b> · ${list.length} dòng hợp lệ · Từ ${from} đến ${to}`}
+function exportCSV(){let rows=[['Ngày','Điểm kinh doanh','Diễn giải','Phương thức thanh toán','Số tiền VNĐ','Mã chứng từ','Ghi chú'],...activeSales().map(x=>[x.date,db.locations.find(l=>l.id===x.location)?.name||x.location,x.desc,x.payment,x.amount,x.ref,x.note])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(csv,'text/csv;charset=utf-8','so-doanh-thu.csv')}
+function exportXLSX(){let rows=activeSales().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({'Ngày tháng':x.date,'Diễn giải':x.desc,'Số tiền (VNĐ)':x.amount,'Phương thức thanh toán':x.payment,'Địa điểm':db.locations.find(l=>l.id===x.location)?.name||x.location,'Mã chứng từ':x.ref||''}));let data=[{'Hộ kinh doanh':db.profile.name,'Địa chỉ':db.profile.address,'Mã số thuế':db.profile.tax},{'Mẫu':'S1a-HKD','Đơn vị tính':'VNĐ'},...rows,{'Ngày tháng':'','Diễn giải':'TỔNG CỘNG','Số tiền (VNĐ)':sum(activeSales())}];if(window.XLSX){let ws=XLSX.utils.json_to_sheet(data);ws['!cols']=[{wch:22},{wch:42},{wch:20},{wch:24},{wch:24},{wch:24}];let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'S1a-HKD');XLSX.writeFile(wb,'So-doanh-thu-S1a-HKD.xlsx')}else alert('Không tải được thư viện Excel. Hãy kết nối Internet rồi thử lại; bạn vẫn có thể xuất CSV hoặc in PDF.')}
+function backupJSON(){download(JSON.stringify(db,null,2),'application/json','backup-so-doanh-thu.json')}
+function restoreJSON(){let f=restoreFile.files[0];if(!f){alert('Chọn tệp JSON trước.');return}if(!confirm('Khôi phục sẽ thay thế dữ liệu hiện tại. Bạn đã sao lưu dữ liệu hiện có chưa?'))return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);if(!obj.profile||!Array.isArray(obj.sales)||!Array.isArray(obj.locations))throw Error('Sai cấu trúc');db={...structuredClone(defaults),...obj};persist();alert('Khôi phục thành công.')}catch(e){alert('Tệp không hợp lệ hoặc không đúng định dạng sao lưu của ứng dụng.')}};r.readAsText(f)}
+function download(content,type,name){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function renderAll(){fillLocations();renderMenu();renderDash();renderSales();renderSetup();if(book.classList.contains('active'))renderBook();if(report.classList.contains('active'))renderReport()}
+saleDate.value=dateNow();reportFrom.value=dateNow().slice(0,4)+'-01-01';reportTo.value=dateNow();
+renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</body></html>
